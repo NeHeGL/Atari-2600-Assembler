@@ -1,0 +1,65 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g. v1.2.3)'
+        required: true
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4.2.2
+
+      - name: Create and push tag
+        run: |
+          git tag ${{ inputs.version }}
+          git push origin ${{ inputs.version }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5.6.0
+        with:
+          python-version: '3.11'
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build executable
+        run: pyinstaller --onefile --console --name "NeHe-Atari2600-Assembler" assembler.py
+
+      - name: Package release zip
+        shell: pwsh
+        run: |
+          $version = "${{ inputs.version }}"
+          $zipName = "NeHe-Atari2600-Assembler-$version-windows-x64.zip"
+          Compress-Archive -Path "dist\NeHe-Atari2600-Assembler.exe", "README.md" -DestinationPath $zipName -Force
+          echo "ZIP_NAME=$zipName" >> $env:GITHUB_ENV
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2.3.2
+        with:
+          tag_name: ${{ inputs.version }}
+          name: "NeHe Atari 2600 Assembler ${{ inputs.version }}"
+          body: |
+            ## NeHe Atari 2600 Assembler ${{ inputs.version }}
+
+            A complete 6502 assembler for Atari 2600 ROMs. Designed to reassemble output from the NeHe Atari 2600 Smart Disassembler, but fully capable of assembling any standard 6502/6507 source file.
+
+            ### Installation
+            1. Download `NeHe-Atari2600-Assembler-${{ inputs.version }}-windows-x64.zip`
+            2. Extract and run `NeHe-Atari2600-Assembler.exe` — no Python required.
+
+            ### Usage
+            ```
+            NeHe-Atari2600-Assembler.exe input.asm output.bin
+            ```
+
+            ### Requirements
+            - Windows 10/11 x64
+          files: ${{ env.ZIP_NAME }}
