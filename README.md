@@ -206,18 +206,11 @@ This assembler is designed to round-trip with the **NeHe Atari 2600 Smart Disass
 - Handles all hardware register names (`VSYNC`, `WSYNC`, `SWCHA`, etc.)
 - Supports the auto-generated label formats (`Branch_XXXX`, `Subroutine_XXXX`, `Jump_XXXX`)
 
-## Building the Executable
+## Building from source
 
-The GitHub Actions workflow in `.github/workflows/release.yml` automatically builds the Windows executable and creates a GitHub Release using PyInstaller.
+Run **`build.bat`** (double-click it, or run it from a command prompt in this folder). It needs Python 3.11 or newer on the PATH; it sets up a local `.venv`, installs the requirements and PyInstaller, and builds `dist\NeHe-Atari2600-Assembler.exe`.
 
-To build locally:
-
-```bash
-pip install pyinstaller
-pyinstaller --onefile --name "NeHe-Atari2600-Assembler" --console assembler.py
-```
-
-The executable will be created in the `dist/` folder.
+Releases are made the same way: the GitHub **Release** workflow (`.github/workflows/release.yml`, run from the Actions tab with a version such as `v1.2.3`) runs `build.bat`, then publishes `NeHe-Atari2600-Assembler-vX.Y.Z-windows-x64.zip` holding the program, `README.md` and `app_image.jpg`.
 
 ## Requirements
 
