@@ -38,3 +38,6 @@ desktop.ini
 # Your own .asm sources: keep the folder, not its files
 assembly code/*
 !assembly code/.gitkeep
+
+# Assembly sources stay local, wherever they are saved
+*.asm
