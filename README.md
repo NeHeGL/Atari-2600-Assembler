@@ -10,6 +10,14 @@ Created by Jeff Molofee (aka NeHe) 2026
 
 ---
 
+## What's New
+
+### v2.0.0
+
+- **Added:** build scripts for Linux (`build_linux.sh`) and macOS (`build_mac.sh`). Windows is tested most; macOS is untested. The download is for Windows.
+- The Windows build script is now `build_windows.bat` (was `build.bat`).
+- No changes to the program itself on Windows.
+
 ## A Personal Note
 
 This was a fun side project — something I'd always wanted to try building from scratch. Writing your own assembler is a great way to really appreciate how much thought went into the tools we take for granted every day.
