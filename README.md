@@ -1,32 +1,16 @@
 # NeHe Atari 2600 Assembler
 
-**Runs on Windows, Linux and macOS.** The release download is for Windows; on Linux and macOS, build from source with `build_linux.sh` or `build_mac.sh`. macOS is untested.
+**Runs on Windows, Linux and macOS.** The release download is for Windows; on Linux and macOS, run `sh setup.sh` from the source. macOS is untested.
 
-## Easy setup (from the source code)
+## Setup (from the source code)
 
-Download the source (**Code**, then **Download ZIP**) and unzip it. Then:
-
-- **Windows:** double-click `setup.bat`.
-- **Linux and macOS:** run `sh setup.sh`.
-
-A small window offers **Open in a terminal**, **Build single program**, **Add shortcuts** and **Install / repair**. It installs what is needed, and asks before installing Python or other tools.
-
-My attempt at a complete 6502 assembler for Atari 2600 ROMs. Designed to reassemble output from the NeHe Atari 2600 Smart Disassembler, but fully capable of assembling any standard 6502/6507 source file.
-
-Created by Jeff Molofee (aka NeHe) 2026
-
----
-
-<p align="center"><img src="app_image.jpg" width="500" alt="Example assembler output"></p>
-
----
+Run `setup.bat` (Windows) or `sh setup.sh` (Linux, macOS). It prepares everything the first time, then lets you **try it** or **build an .exe**.
 
 ## What's New
 
 ### v2.0.0
 
-- **Added:** build scripts for Linux (`build_linux.sh`) and macOS (`build_mac.sh`). Windows is tested most; macOS is untested. The download is for Windows.
-- The Windows build script is now `build_windows.bat` (was `build.bat`).
+- **Added:** Linux and macOS support (`sh setup.sh`). Windows is tested most; macOS is untested. The download is for Windows.
 - No changes to the program itself on Windows.
 
 ## A Personal Note
@@ -225,27 +209,10 @@ This assembler is designed to round-trip with the **NeHe Atari 2600 Smart Disass
 - Handles all hardware register names (`VSYNC`, `WSYNC`, `SWCHA`, etc.)
 - Supports the auto-generated label formats (`Branch_XXXX`, `Subroutine_XXXX`, `Jump_XXXX`)
 
-## Building from source
-
-Run **`build_windows.bat`** (double-click it, or run it from a command prompt in this folder). It needs Python 3.11 or newer on the PATH; it sets up a local `.venv`, installs the requirements and PyInstaller, and builds `dist\NeHe-Atari2600-Assembler.exe`.
-
-Releases are made the same way: the GitHub **Release** workflow (`.github/workflows/release.yml`, run from the Actions tab with a version such as `v1.2.3`) runs `build_windows.bat`, then publishes `NeHe-Atari2600-Assembler-vX.Y.Z-windows-x64.zip` holding the program, `README.md`, `LICENSE` and `app_image.jpg`.
-
 ## Requirements
 
 - Python 3.8 or higher
 - No external dependencies
-
-## Building on Linux and macOS
-
-```bash
-sh build_linux.sh   # Linux
-sh build_mac.sh     # macOS
-```
-
-On Ubuntu, Debian and Mint the Linux scripts install the system packages they need (`sudo` asks for your password).
-
-Needs Python 3.11+ with venv (Debian/Ubuntu: `sudo apt install python3-venv`). The program is written to `dist/`. Windows, Linux and macOS build files are included, but only Windows has been tested thoroughly. The release download is for Windows. On a Mac, get Python from Homebrew (`brew install python@3.12`).
 
 ## License
 
