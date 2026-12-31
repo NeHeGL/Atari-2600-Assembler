@@ -1,5 +1,7 @@
 # NeHe Atari 2600 Assembler
 
+**Runs on Windows, Linux and macOS.** The release download is for Windows; on Linux and macOS, build from source with `build_linux.sh` or `build_mac.sh`. macOS is untested.
+
 My attempt at a complete 6502 assembler for Atari 2600 ROMs. Designed to reassemble output from the NeHe Atari 2600 Smart Disassembler, but fully capable of assembling any standard 6502/6507 source file.
 
 Created by Jeff Molofee (aka NeHe) 2026
